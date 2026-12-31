@@ -1,0 +1,422 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080e1a;
+    color: #f8f1e4;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .6;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+header {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #d8b66b;
+}
+
+.year {
+    color: #d8b66b;
+    font-size: 20px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 25px 50px;
+    background:
+        radial-gradient(ellipse at center, #192943 0%, transparent 70%),
+        linear-gradient(#080e1a, #10172a);
+}
+
+.gold-line {
+    width: 60px;
+    height: 2px;
+    background: #d8b66b;
+    margin-bottom: 35px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d8b66b;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 90px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 30px;
+}
+
+h1 span {
+    color: #d8b66b;
+    font-style: italic;
+}
+
+.description {
+    color: #c5c9d5;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+button {
+    padding: 15px 30px;
+    border: 1px solid #d8b66b;
+    background: #d8b66b12;
+    color: #f8f1e4;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: .4s;
+    margin: 10px;
+}
+
+button:hover {
+    background: #d8b66b;
+    color: #080e1a;
+    transform: translateY(-3px);
+}
+
+.scroll-text {
+    margin-top: 70px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #7c8498;
+}
+
+.countdown-section {
+    text-align: center;
+    padding: 110px 20px;
+    background: #0c1422;
+}
+
+h2 {
+    font-size: clamp(28px, 6vw, 45px);
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 35px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.countdown div {
+    min-width: 85px;
+    padding: 25px 15px;
+    border: 1px solid #d8b66b35;
+    background: #ffffff05;
+}
+
+.countdown strong {
+    display: block;
+    font-size: 35px;
+    color: #d8b66b;
+    margin-bottom: 10px;
+}
+
+.countdown span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aab1c0;
+}
+
+.countdown-section p:last-child {
+    color: #aab1c0;
+    line-height: 2;
+}
+
+.memories {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.memory-card {
+    padding: 35px 25px;
+    margin: 20px 0;
+    border: 1px solid #d8b66b25;
+    background: linear-gradient(135deg, #111b2b, #0c1422);
+    transition: .4s;
+}
+
+.memory-card:hover {
+    border-color: #d8b66b;
+    transform: translateY(-5px);
+}
+
+.memory-icon {
+    font-size: 40px;
+    color: #d8b66b;
+    margin-bottom: 20px;
+}
+
+.memory-card h3 {
+    color: #e5cf9e;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.memory-card p {
+    color: #aab1c0;
+    line-height: 2;
+}
+
+.wishes {
+    padding: 100px 20px;
+    text-align: center;
+    background: #0c1422;
+}
+
+.wish-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.wish-box {
+    max-width: 600px;
+    min-height: 100px;
+    margin: 35px auto 0;
+    padding: 30px;
+    border: 1px solid #d8b66b30;
+    color: #e5cf9e;
+    line-height: 2;
+    background: #ffffff05;
+    transition: .4s;
+}
+
+.gift-section {
+    padding: 110px 20px;
+    text-align: center;
+}
+
+.gift {
+    position: relative;
+    width: 150px;
+    height: 160px;
+    margin: 70px auto 40px;
+    cursor: pointer;
+    transition: .7s;
+}
+
+.gift:hover {
+    transform: scale(1.08);
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 120px;
+    background: linear-gradient(135deg, #9c1835, #6d0d25);
+    border: 1px solid #d8b66b;
+}
+
+.gift-box span {
+    position: absolute;
+    top: 35px;
+    left: 57px;
+    color: #d8b66b;
+    font-size: 35px;
+}
+
+.ribbon {
+    position: absolute;
+    left: 60px;
+    height: 120px;
+    width: 30px;
+    background: #d8b66b;
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    top: 45px;
+    height: 25px;
+    width: 150px;
+    background: #d8b66b;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 170px;
+    height: 35px;
+    background: #b82948;
+    border: 1px solid #d8b66b;
+    z-index: 2;
+    transition: .7s;
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-70px) rotate(-20deg);
+}
+
+.gift-message {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    border: 1px solid #d8b66b40;
+    background: #ffffff05;
+    animation: appear 1s ease;
+}
+
+.gift-message p {
+    white-space: pre-line;
+    line-height: 2.2;
+    color: #c5c9d5;
+}
+
+.gift-message p span {
+    display: block;
+    color: #d8b66b;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.final {
+    min-height: 90vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #1a2741, #080e1a 70%);
+}
+
+.final p {
+    color: #c5c9d5;
+    line-height: 2;
+}
+
+.final-stars {
+    color: #d8b66b;
+    font-size: 35px;
+    margin-bottom: 35px;
+    animation: glow 2s infinite alternate;
+}
+
+.final-year {
+    color: #d8b66b;
+    font-size: 80px;
+    margin: 35px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #7c8498;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; text-shadow: 0 0 30px #d8b66b; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 0 20px;
+    }
+
+    .logo {
+        letter-spacing: 2px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .countdown div {
+        min-width: 65px;
+        padding: 20px 10px;
+    }
+
+    .countdown strong {
+        font-size: 25px;
+    }
+
+    .gift-message {
+        padding: 25px;
+    }
+}
